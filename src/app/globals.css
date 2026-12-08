@@ -1,0 +1,179 @@
+:root {
+  --ink: #f4f6f8;
+  --panel: rgba(12, 14, 18, 0.72);
+  --accent: #4fc3f7;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d10;
+  color: var(--ink);
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.stage {
+  position: fixed;
+  inset: 0;
+}
+.stage-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.hud-corner {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.hud-module {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-align: center;
+  max-width: calc(100% - 32px);
+}
+.hud-title {
+  color: var(--accent);
+  font-size: 12px;
+}
+.hud-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.hud-drift {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+}
+.hud-toast {
+  position: absolute;
+  top: 42%;
+  width: 100%;
+  text-align: center;
+  font-size: 40px;
+}
+.hud-bottom {
+  position: absolute;
+  bottom: 14px;
+  width: 100%;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.phone {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  background: #111418;
+  border: 6px solid #2a2f36;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.phone-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+.phone-bar-buttons button {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 18px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+.phone-screen {
+  flex: 1;
+  overflow: auto;
+  background: linear-gradient(#1b2330, #12161c);
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 18px;
+}
+.phone-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+.phone-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+.app-pad {
+  padding: 16px;
+}
+.app-button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent);
+  color: #08121a;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #3a4250;
+  background: #0d1117;
+  color: var(--ink);
+}
+.app-key {
+  display: block;
+  word-break: break-all;
+  font-size: 11px;
+  background: #0d1117;
+  padding: 8px;
+  border-radius: 6px;
+}
+.app-note {
+  opacity: 0.8;
+  font-size: 12px;
+}
